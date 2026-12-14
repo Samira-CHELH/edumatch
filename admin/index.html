@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMatching Chtouka — Espace Administration Privé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="stayle.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- =========================================================
+         1. ÉCRAN DE CONNEXION PRIVÉ (LOGIN)
+    ========================================================= -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-badge mx-auto">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2>Edu<span>Admin</span></h2>
+                <p>Espace Privé • EduMatching Chtouka Aït Baha</p>
+            </div>
+
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="admin-email"><i class="fa-solid fa-envelope"></i> Adresse Email Administrateur</label>
+                    <input type="email" id="admin-email" placeholder="admin@edumatching.ma" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="admin-password"><i class="fa-solid fa-lock"></i> Mot de passe</label>
+                    <div class="password-field">
+                        <input type="password" id="admin-password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()">
+                            <i class="fa-solid fa-eye" id="pass-eye-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="login-error" class="login-error" style="display: none;">
+                    <i class="fa-solid fa-circle-exclamation"></i> Email ou mot de passe incorrect.
+                </p>
+
+                <button type="submit" class="btn btn-gold btn-full">
+                    <i class="fa-solid fa-right-to-bracket"></i> Accéder au Dashboard
+                </button>
+            </form>
+
+            <div class="login-hint">
+                <small><i class="fa-solid fa-key"></i> Identifiants par défaut (modifiables dans <code>script.js</code>) :<br>
+                Email : <strong>admin@edumatching.ma</strong> | Pass : <strong>Admin2026@</strong></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. TABLEAU DE BORD ADMINISTRATEUR (DASHBOARD)
+    ========================================================= -->
+    <div id="dashboard-screen" class="admin-layout" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <div class="logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <h2>Edu<span>Admin</span></h2>
+                        <small>Chtouka Aït Baha</small>
+                    </div>
+                </div>
+
+                <div class="admin-profile-box">
+                    <div class="avatar-circle"><i class="fa-solid fa-user-shield"></i></div>
+                    <div>
+                        <strong id="logged-admin-name">Administratrice</strong>
+                        <small id="logged-admin-email">admin@edumatching.ma</small>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section-title">Demandes & Validations</div>
+                    <button class="nav-item active" id="nav-demandes" onclick="switchPanel('demandes', this)">
+                        <span><i class="fa-solid fa-inbox"></i> Toutes les Demandes</span>
+                        <span class="nav-badge alert" id="badge-pending">0</span>
+                    </button>
+
+                    <div class="nav-section-title">Catalogue & Gestion</div>
+                    <button class="nav-item" id="nav-profs" onclick="switchPanel('profs', this)">
+                        <span><i class="fa-solid fa-chalkboard-user"></i> Professeurs Validés</span>
+                        <span class="nav-badge" id="badge-profs">0</span>
+                    </button>
+                    <button class="nav-item" id="nav-etudiants" onclick="switchPanel('etudiants', this)">
+                        <span><i class="fa-solid fa-user-graduate"></i> Étudiants & Cours</span>
+                        <span class="nav-badge" id="badge-etudiants">0</span>
+                    </button>
+                    <button class="nav-item" id="nav-cours" onclick="switchPanel('cours', this)">
+                        <span><i class="fa-solid fa-laptop-file"></i> Cours en Ligne & Packs</span>
+                        <span class="nav-badge" id="badge-cours">0</span>
+                    </button>
+                    <button class="nav-item" id="nav-salles" onclick="switchPanel('salles', this)">
+                        <span><i class="fa-solid fa-door-open"></i> Salles VIP & Réservations</span>
+                        <span class="nav-badge" id="badge-salles">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <button type="button" class="btn btn-outline-light btn-sm" onclick="toggleTheme()">
+                    <i class="fa-solid fa-circle-half-stroke"></i> Changer Thème
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="handleLogout()">
+                    <i class="fa-solid fa-power-off"></i> Déconnexion
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="topbar">
+                <div>
+                    <h1>Tableau de Bord Administrateur</h1>
+                    <p>Gérez les candidatures professeurs avec CV PDF, réservations des salles, demandes étudiants avec commentaires, cours en ligne et packs.</p>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-outline" onclick="exportDataJSON()">
+                        <i class="fa-solid fa-file-export"></i> Exporter JSON
+                    </button>
+                </div>
+            </header>
+
+            <!-- KPIs / Statistiques -->
+            <section class="kpi-grid">
+                <div class="kpi-card border-danger" onclick="switchPanel('demandes', document.getElementById('nav-demandes'))">
+                    <div>
+                        <span>Demandes en attente</span>
+                        <h3 id="kpi-pending">0</h3>
+                    </div>
+                    <div class="kpi-icon bg-danger-soft"><i class="fa-solid fa-bell"></i></div>
+                </div>
+                <div class="kpi-card border-gold" onclick="switchPanel('profs', document.getElementById('nav-profs'))">
+                    <div>
+                        <span>Professeurs Actifs</span>
+                        <h3 id="kpi-profs">0</h3>
+                    </div>
+                    <div class="kpi-icon bg-gold-soft"><i class="fa-solid fa-user-tie"></i></div>
+                </div>
+                <div class="kpi-card border-teal" onclick="switchPanel('etudiants', document.getElementById('nav-etudiants'))">
+                    <div>
+                        <span>Étudiants Inscrits</span>
+                        <h3 id="kpi-etudiants">0</h3>
+                    </div>
+                    <div class="kpi-icon bg-teal-soft"><i class="fa-solid fa-user-graduate"></i></div>
+                </div>
+                <div class="kpi-card border-purple" onclick="switchPanel('cours', document.getElementById('nav-cours'))">
+                    <div>
+                        <span>Cours en Ligne & Packs</span>
+                        <h3 id="kpi-cours">0</h3>
+                    </div>
+                    <div class="kpi-icon bg-purple-soft"><i class="fa-solid fa-laptop-code"></i></div>
+                </div>
+                <div class="kpi-card border-teal" onclick="switchPanel('salles', document.getElementById('nav-salles'))">
+                    <div>
+                        <span>Salles & Réservations</span>
+                        <h3 id="kpi-salles">0</h3>
+                    </div>
+                    <div class="kpi-icon bg-teal-soft"><i class="fa-solid fa-door-open"></i></div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PANEL 1: DEMANDES & VALIDATIONS (AVEC CV PROFS)
+            ===================================================== -->
+            <section id="panel-demandes" class="panel active">
+                <div class="card-box">
+                    <div class="card-toolbar">
+                        <h3><i class="fa-solid fa-inbox text-danger"></i> Boîte de Réception des Demandes</h3>
+                        <div class="toolbar-filters">
+                            <input type="text" id="search-demandes" class="input-ctrl" placeholder="Rechercher nom, téléphone, matière..." oninput="renderDemandes()">
+                            <select id="filter-statut" class="input-ctrl" onchange="renderDemandes()">
+                                <option value="">Tous les statuts</option>
+                                <option value="En attente" selected>En attente</option>
+                                <option value="Acceptée">Acceptée</option>
+                                <option value="Refusée">Refusée</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Filtres par catégorie -->
+                    <div class="category-tabs" id="demande-tabs">
+                        <button class="cat-tab active" onclick="filterDemandeType('ALL', this)">Toutes</button>
+                        <button class="cat-tab" onclick="filterDemandeType('CANDIDATURE_PROF', this)">
+                            <i class="fa-solid fa-user-tie"></i> Candidatures Profs (CV PDF)
+                        </button>
+                        <button class="cat-tab" onclick="filterDemandeType('DEMANDE_ELEVE', this)">
+                            <i class="fa-solid fa-user-graduate"></i> Demandes Étudiants → Prof
+                        </button>
+                        <button class="cat-tab" onclick="filterDemandeType('COURS_ONLINE', this)">
+                            <i class="fa-solid fa-laptop-file"></i> Ajout Cours en Ligne
+                        </button>
+                        <button class="cat-tab" onclick="filterDemandeType('ACHAT_PACK', this)">
+                            <i class="fa-solid fa-box-open"></i> Demandes Packs Pro
+                        </button>
+                        <button class="cat-tab" onclick="filterDemandeType('RESERVATION_SALLE', this)">
+                            <i class="fa-solid fa-door-open"></i> Réservations Salles
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Catégorie</th>
+                                    <th>Demandeur</th>
+                                    <th>Besoin / Détails / Commentaire</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-demandes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PANEL 2: PROFESSEURS VALIDÉS
+            ===================================================== -->
+            <section id="panel-profs" class="panel">
+                <div class="card-box">
+                    <div class="card-toolbar">
+                        <h3><i class="fa-solid fa-chalkboard-user text-gold"></i> Professeurs Validés sur la Plateforme</h3>
+                        <div class="toolbar-filters">
+                            <input type="text" id="search-profs" class="input-ctrl" placeholder="Rechercher un professeur..." oninput="renderProfs()">
+                            <button type="button" class="btn btn-gold btn-sm" onclick="openProfModal()">
+                                <i class="fa-solid fa-plus"></i> Ajouter un Professeur
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Professeur</th>
+                                    <th>Matière / Spécialité</th>
+                                    <th>Zone</th>
+                                    <th>Disponibilités</th>
+                                    <th>Tarif</th>
+                                    <th>CV / Diplôme</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-profs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PANEL 3: ÉTUDIANTS INSCRITS
+            ===================================================== -->
+            <section id="panel-etudiants" class="panel">
+                <div class="card-box">
+                    <div class="card-toolbar">
+                        <h3><i class="fa-solid fa-user-graduate text-teal"></i> Étudiants, Demandes Précises & Commentaires</h3>
+                        <div class="toolbar-filters">
+                            <input type="text" id="search-etudiants" class="input-ctrl" placeholder="Rechercher étudiant, besoin, commentaire..." oninput="renderEtudiants()">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openEtudiantModal()">
+                                <i class="fa-solid fa-user-plus"></i> Inscrire un Étudiant
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>Téléphone</th>
+                                    <th>Niveau</th>
+                                    <th>Ce qu'il veut exactement</th>
+                                    <th>Commentaire</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-etudiants"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PANEL 4: COURS EN LIGNE & PACKS PRO
+            ===================================================== -->
+            <section id="panel-cours" class="panel">
+                <div class="card-box">
+                    <div class="card-toolbar">
+                        <h3><i class="fa-solid fa-laptop-file text-purple"></i> Catalogue Cours en Ligne & Packs Pro</h3>
+                        <div class="toolbar-filters">
+                            <input type="text" id="search-cours" class="input-ctrl" placeholder="Rechercher un cours ou pack..." oninput="renderCours()">
+                            <button type="button" class="btn btn-gold btn-sm" onclick="openCoursModal()">
+                                <i class="fa-solid fa-plus"></i> Ajouter Cours en Ligne / Pack
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Titre du Cours / Pack</th>
+                                    <th>Type / Format</th>
+                                    <th>Formateur</th>
+                                    <th>Durée</th>
+                                    <th>Prix</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-cours"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PANEL 5: SALLES VIP & RÉSERVATIONS ACCEPTÉES
+            ===================================================== -->
+            <section id="panel-salles" class="panel">
+                <div class="card-box">
+                    <div class="card-toolbar">
+                        <h3><i class="fa-solid fa-door-open text-teal"></i> Disponibilité & Réservations des Salles VIP</h3>
+                        <div class="toolbar-filters">
+                            <input type="text" id="search-salles" class="input-ctrl" placeholder="Rechercher une salle ou réservation..." oninput="renderSalles()">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openSalleModal()">
+                                <i class="fa-solid fa-plus"></i> Ajouter une Salle
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Salle</th>
+                                    <th>Commune</th>
+                                    <th>Capacité</th>
+                                    <th>Tarif / Heure</th>
+                                    <th>Réservation Acceptée</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-salles"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =========================================================
+         MODALS (APERÇU CV PDF + AJOUT / MODIFICATION)
+    ========================================================= -->
+    <!-- Modal Aperçu CV Professeur (Format Document PDF) -->
+    <div id="modal-cv" class="modal">
+        <div class="modal-box modal-box-wide">
+            <button type="button" class="modal-close" onclick="closeModal('modal-cv')">&times;</button>
+            <h3><i class="fa-solid fa-file-pdf text-danger"></i> Aperçu CV Professeur — Format PDF</h3>
+
+            <div id="cv-viewer-content" class="cv-viewer-box">
+                <!-- Contenu injecté dynamiquement par script.js -->
+            </div>
+
+            <div id="cv-viewer-actions" class="cv-viewer-footer">
+                <!-- Boutons injectés dynamiquement par script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Professeur -->
+    <div id="modal-prof" class="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeModal('modal-prof')">&times;</button>
+            <h3 id="modal-prof-title">Ajouter un Professeur</h3>
+            <form onsubmit="saveProf(event)">
+                <input type="hidden" id="prof-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom Complet *</label>
+                        <input type="text" id="prof-nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Zone *</label>
+                        <select id="prof-zone" required>
+                            <option value="Belfaa">Belfaa</option>
+                            <option value="Biougra">Biougra</option>
+                            <option value="Massa">Massa</option>
+                            <option value="Belfaa & Biougra">Belfaa & Biougra</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Matières enseignées *</label>
+                    <input type="text" id="prof-matiere" placeholder="Ex: Mathématiques & Physique" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tarif / Heure (DH) *</label>
+                        <input type="number" id="prof-tarif" value="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Diplôme / Statut CV *</label>
+                        <input type="text" id="prof-cv" placeholder="Ex: Licence Validée" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Disponibilités *</label>
+                    <input type="text" id="prof-dispo" placeholder="Ex: Mar & Jeu (16h-19h)" required>
+                </div>
+                <button type="submit" class="btn btn-gold btn-full">Enregistrer le Professeur</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Étudiant -->
+    <div id="modal-etudiant" class="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeModal('modal-etudiant')">&times;</button>
+            <h3 id="modal-etudiant-title">Inscrire un Étudiant</h3>
+            <form onsubmit="saveEtudiant(event)">
+                <input type="hidden" id="etud-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom & Prénom *</label>
+                        <input type="text" id="etud-nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone / WhatsApp *</label>
+                        <input type="text" id="etud-tel" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Niveau *</label>
+                        <select id="etud-niveau" required>
+                            <option value="Collège">Collège</option>
+                            <option value="Lycée (Bac)">Lycée (Bac)</option>
+                            <option value="Université / Master">Université / Master</option>
+                            <option value="Formation Pro / Pack">Formation Pro / Pack</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Statut *</label>
+                        <select id="etud-statut" required>
+                            <option value="Actif">Actif</option>
+                            <option value="En attente">En attente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Ce qu'il veut exactement (Professeur / Matière / Pack) *</label>
+                    <input type="text" id="etud-cours" placeholder="Ex: Cours Maths avec Mme. Samira C." required>
+                </div>
+                <div class="form-group">
+                    <label>Commentaire / Remarque de l'étudiant</label>
+                    <textarea id="etud-commentaire" rows="2" placeholder="Ex: Besoin de préparation au contrôle continu et horaires après 17h..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Enregistrer l'Étudiant</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Cours en ligne / Pack -->
+    <div id="modal-cours" class="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeModal('modal-cours')">&times;</button>
+            <h3 id="modal-cours-title">Ajouter un Cours en Ligne / Pack</h3>
+            <form onsubmit="saveCours(event)">
+                <input type="hidden" id="cours-id">
+                <div class="form-group">
+                    <label>Titre du Cours ou Pack *</label>
+                    <input type="text" id="cours-titre" placeholder="Ex: Cours Développement Web en Ligne" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Format / Badge *</label>
+                        <select id="cours-type" required>
+                            <option value="Cours en Ligne (Live)">Cours en Ligne (Live)</option>
+                            <option value="Pack Pro Certifiant">Pack Pro Certifiant</option>
+                            <option value="Atelier Présentiel">Atelier Présentiel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Formateur *</label>
+                        <input type="text" id="cours-formateur" placeholder="Ex: Mme. Samira C." required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Durée *</label>
+                        <input type="text" id="cours-duree" placeholder="Ex: 15h" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Prix (DH) *</label>
+                        <input type="number" id="cours-prix" value="250" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description / Lien de visioconférence</label>
+                    <textarea id="cours-desc" rows="2" placeholder="Programme du cours ou lien Google Meet / Zoom..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold btn-full">Publier le Cours / Pack</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Salle -->
+    <div id="modal-salle" class="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeModal('modal-salle')">&times;</button>
+            <h3 id="modal-salle-title">Ajouter une Salle</h3>
+            <form onsubmit="saveSalle(event)">
+                <input type="hidden" id="salle-id">
+                <div class="form-group">
+                    <label>Nom de la Salle *</label>
+                    <input type="text" id="salle-nom" placeholder="Ex: Salle Conférence - Belfaa" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Commune *</label>
+                        <select id="salle-commune">
+                            <option value="Belfaa">Belfaa</option>
+                            <option value="Biougra">Biougra</option>
+                            <option value="Massa">Massa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Capacité *</label>
+                        <input type="number" id="salle-capacite" value="30" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tarif / Heure (DH) *</label>
+                        <input type="number" id="salle-prix" value="70" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Statut *</label>
+                        <select id="salle-statut">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Occupée">Occupée</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Réservation / Commentaire</label>
+                    <input type="text" id="salle-reservation" placeholder="Ex: Libre toute la semaine">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Enregistrer la Salle</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
