@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduMatching Chtouka - Plateforme Éducative & Espaces Lux</title>
+    <title>EduMatching Chtouka - Plateforme Éducative & Espaces VIP</title>
+    <!-- Google Fonts: Cairo (AR) & Plus Jakarta Sans (FR/EN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stayle01.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="logo.avif">
 </head>
 <body>
 
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
     <!-- Header & Navigation -->
-    <header class="navbar">
+    <header class="navbar" id="navbar">
         <div class="logo-container">
             <div class="logo-badge">
                 <i class="fa-solid fa-graduation-cap"></i>
@@ -22,38 +29,49 @@
             </div>
         </div>
 
-        <nav>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav id="nav-menu">
             <ul>
                 <li><a href="#accueil" data-key="nav-home">Accueil</a></li>
                 <li><a href="#about" data-key="nav-about">À Propos</a></li>
                 <li><a href="#espaces" data-key="nav-salles">Salles VIP</a></li>
                 <li><a href="#profs" data-key="nav-profs">Nos Professeurs</a></li>
+                <li><a href="#simulateur" data-key="nav-sim">Simulateur</a></li>
                 <li><a href="#tarifs" data-key="nav-packs">Packs Pro</a></li>
                 <li><a href="#gratuit" data-key="nav-gratuit">Espace Solidaire</a></li>
-                <li><a href="#partners" data-key="nav-partners">Partenaires</a></li>
-                <li><a href="#avis-section" data-key="nav-avis">Avis</a></li>
                 <li><a href="#faq" data-key="nav-faq">FAQ</a></li>
                 <li><a href="#contact-section" class="nav-btn" data-key="nav-contact">Rejoindre / Réserver</a></li>
             </ul>
         </nav>
 
-        <!-- Selector Switcher de Langue -->
-        <div class="lang-switcher">
-            <button onclick="changeLanguage('fr')" class="lang-btn active" id="btn-fr">FR</button>
-            <button onclick="changeLanguage('ar')" class="lang-btn" id="btn-ar">عربي</button>
-            <button onclick="changeLanguage('en')" class="lang-btn" id="btn-en">EN</button>
+        <div class="header-controls">
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="icon-control-btn" title="Changer le thème">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                <button onclick="changeLanguage('fr')" class="lang-btn active" id="btn-fr">FR</button>
+                <button onclick="changeLanguage('ar')" class="lang-btn" id="btn-ar">عربي</button>
+                <button onclick="changeLanguage('en')" class="lang-btn" id="btn-en">EN</button>
+            </div>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section id="accueil" class="hero">
         <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <span class="hero-badge"><i class="fa-solid fa-crown"></i> <span data-key="hero-badge"> 1ère Plateforme Éducative & Logistique VIP à Chtouka</span></span>
+        <div class="hero-content reveal">
+            <span class="hero-badge"><i class="fa-solid fa-crown"></i> <span data-key="hero-badge">1ère Plateforme Éducative & Logistique VIP à Chtouka</span></span>
             <h1 data-key="hero-title">Trouvez un Professeur, Réservez une Salle Prestige ou Partagez vos Talents</h1>
             <p data-key="hero-desc">Mise en relation directe entre enseignants et élèves, gestion de salles VIP équipées à Biougra, Belfaa et Massa, formations certifiantes et entraide 100% gratuite.</p>
             <div class="hero-btns">
-                <a href="#espaces" class="btn btn-primary"><i class="fa-solid fa-door-open"></i> <span data-key="btn-salles">Voir les Salles Méta</span></a>
+                <a href="#espaces" class="btn btn-primary"><i class="fa-solid fa-door-open"></i> <span data-key="btn-salles">Explorer les Salles VIP</span></a>
+                <a href="#simulateur" class="btn btn-outline-light"><i class="fa-solid fa-calculator"></i> <span data-key="btn-sim">Estimer un Tarif</span></a>
                 <a href="#contact-section" class="btn btn-gold" onclick="selectFormTab('prof', '')"><i class="fa-solid fa-paper-plane"></i> <span data-key="btn-cv">Déposer CV / Demande</span></a>
             </div>
         </div>
@@ -61,7 +79,7 @@
 
     <!-- SECTION: À PROPOS -->
     <section id="about" class="section bg-dark-slate">
-        <div class="about-container">
+        <div class="about-container reveal">
             <div class="about-text">
                 <span class="badge badge-gold" data-key="about-badge">À Propos</span>
                 <h2 class="section-title gold-text" data-key="about-title">Notre Mission : Promouvoir l'Équité Éducative et Logistique à Chtouka Aït Baha</h2>
@@ -84,6 +102,11 @@
                         <h3>100%</h3>
                         <p data-key="stat-3">Mentorat Gratuit</p>
                     </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-handshake gold-text"></i>
+                        <h3>15+</h3>
+                        <p data-key="stat-4">Partenaires Locaux</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -91,84 +114,121 @@
 
     <!-- Section STATUS DES SALLES -->
     <section id="espaces" class="section">
-        <h2 class="section-title" data-key="title-salles"> Salles Équipées & Haut de Gamme pour vos Formations</h2>
-        <p class="section-subtitle" data-key="sub-salles">Louez des espaces professionnels en quelques clics au cœur de Chtouka Aït Baha.</p>
+        <div class="section-header reveal">
+            <h2 class="section-title" data-key="title-salles">Salles Équipées & Haut de Gamme pour vos Formations</h2>
+            <p class="section-subtitle" data-key="sub-salles">Louez des espaces professionnels en quelques clics au cœur de Chtouka Aït Baha.</p>
+        </div>
 
-        <div class="cards-grid">
+        <!-- Filtre par Ville -->
+        <div class="filter-bar reveal" id="room-filters">
+            <button class="filter-chip active" data-filter="all" onclick="filterItems('room-card', 'all', this)" data-key="filter-all">Toutes les communes</button>
+            <button class="filter-chip" data-filter="belfaa" onclick="filterItems('room-card', 'belfaa', this)">Belfaa</button>
+            <button class="filter-chip" data-filter="biougra" onclick="filterItems('room-card', 'biougra', this)">Biougra</button>
+            <button class="filter-chip" data-filter="massa" onclick="filterItems('room-card', 'massa', this)">Massa</button>
+        </div>
+
+        <div class="cards-grid reveal">
             <!-- Salle 1: Belfaa -->
-            <div class="card room-card">
+            <div class="card room-card" data-category="belfaa">
                 <div class="card-img-wrapper">
-                    <img src="belfaa.jpg" alt="Salle Ammouri M'barek Belfaa" class="card-img">
+                    <img src="belfaa.jpg" onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'" alt="Salle Ammouri M'barek Belfaa" class="card-img">
                     <span class="room-status status-available"><i class="fa-solid fa-circle-check"></i> <span data-key="status-avail">Disponible</span></span>
                     
                     <div class="card-menu-container">
                         <button class="menu-dots-btn" onclick="toggleCardMenu(event, 'menu-salle1')"><i class="fa-solid fa-ellipsis-vertical"></i></button>
                         <div id="menu-salle1" class="card-dropdown-menu">
-                            <a href="#" onclick="openModal('modal-salle1')"><i class="fa-solid fa-eye"></i> <span data-key="menu-details">Détails</span></a>
-                            <a href="#" onclick="selectFormTab('info', 'Réservation Salle Ammouri M\'barek (Belfaa)')"><i class="fa-solid fa-bookmark"></i> <span data-key="menu-book">Réserver</span></a>
+                            <a href="javascript:void(0)" onclick="openModal('modal-salle1')"><i class="fa-solid fa-eye"></i> <span data-key="menu-details">Détails</span></a>
+                            <a href="javascript:void(0)" onclick="selectFormTab('info', 'Réservation Salle Ammouri M\'barek (Belfaa)')"><i class="fa-solid fa-bookmark"></i> <span data-key="menu-book">Réserver</span></a>
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3>Salle Ammouri M'barek - Belfaa</h3>
-                    <p class="room-info"><i class="fa-solid fa-location-dot"></i> Belfaa (Centre)</p>
-                    <p class="room-info"><i class="fa-solid fa-users"></i> <span data-key="cap-salle1">Capacité: 30 Sièges Ergonomiques</span></p>
-                    <div class="price-tag">70 DH <span>/ Heure</span> <small>(ou 4 DH/siège)</small></div>
-                    <div class="card-actions">
-                        <button class="btn btn-sm btn-outline" onclick="openModal('modal-salle1')"><i class="fa-solid fa-circle-info"></i> <span data-key="btn-details">Détails & Équipements</span></button>
-                        <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Réservation Salle Ammouri M\'barek (Belfaa)')" data-key="btn-reserve">Réserver cette salle</button>
+                    <div>
+                        <h3>Salle Ammouri M'barek - Belfaa</h3>
+                        <p class="room-info"><i class="fa-solid fa-location-dot"></i> Belfaa (Centre)</p>
+                        <p class="room-info"><i class="fa-solid fa-users"></i> <span data-key="cap-salle1">Capacité: 30 Sièges Ergonomiques</span></p>
+                        <div class="amenities-tags">
+                            <span><i class="fa-solid fa-wifi"></i> Wi-Fi 4G</span>
+                            <span><i class="fa-solid fa-tv"></i> Projecteur HD</span>
+                            <span><i class="fa-solid fa-snowflake"></i> Clim</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="price-tag">70 DH <span>/ Heure</span> <small>(ou 4 DH/siège)</small></div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline" onclick="openModal('modal-salle1')"><i class="fa-solid fa-circle-info"></i> <span data-key="btn-details">Détails & Équipements</span></button>
+                            <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Réservation Salle Ammouri M\'barek (Belfaa)')" data-key="btn-reserve">Réserver cette salle</button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Salle 2: Biougra -->
-            <div class="card room-card">
+            <div class="card room-card" data-category="biougra">
                 <div class="card-img-wrapper">
-                    <img src="indh.jpg" alt="Salle INDH Biougra" class="card-img">
-                    <span class="room-status status-busy"><i class="fa-solid fa-circle-xmark"></i> <span data-key="status-busy">Occupée (Libre à 17h)</span></span>
+                    <img src="indh.jpg" onerror="this.src='https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=800&q=80'" alt="Salle INDH Biougra" class="card-img">
+                    <span class="room-status status-busy"><i class="fa-solid fa-clock"></i> <span data-key="status-busy">Occupée (Libre à 17h)</span></span>
                     
                     <div class="card-menu-container">
                         <button class="menu-dots-btn" onclick="toggleCardMenu(event, 'menu-salle2')"><i class="fa-solid fa-ellipsis-vertical"></i></button>
                         <div id="menu-salle2" class="card-dropdown-menu">
-                            <a href="#" onclick="openModal('modal-salle2')"><i class="fa-solid fa-eye"></i> <span data-key="menu-details">Détails</span></a>
-                            <a href="#" onclick="selectFormTab('info', 'Réservation Salle INDH (Biougra)')"><i class="fa-solid fa-bookmark"></i> <span data-key="menu-book">Réserver</span></a>
+                            <a href="javascript:void(0)" onclick="openModal('modal-salle2')"><i class="fa-solid fa-eye"></i> <span data-key="menu-details">Détails</span></a>
+                            <a href="javascript:void(0)" onclick="selectFormTab('info', 'Réservation Salle INDH (Biougra)')"><i class="fa-solid fa-bookmark"></i> <span data-key="menu-book">Réserver</span></a>
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3>Salle INDH Executive - Biougra</h3>
-                    <p class="room-info"><i class="fa-solid fa-location-dot"></i> Biougra Centre Ville</p>
-                    <p class="room-info"><i class="fa-solid fa-users"></i> <span data-key="cap-salle2">Capacité: 45 Sièges VIP</span></p>
-                    <div class="price-tag">120 DH <span>/ Heure</span> <small>(ou 5 DH/siège)</small></div>
-                    <div class="card-actions">
-                        <button class="btn btn-sm btn-outline" onclick="openModal('modal-salle2')"><i class="fa-solid fa-circle-info"></i> <span data-key="btn-details">Détails & Équipements</span></button>
-                        <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Réservation Salle INDH (Biougra)')" data-key="btn-slot">Réserver un créneau</button>
+                    <div>
+                        <h3>Salle INDH Executive - Biougra</h3>
+                        <p class="room-info"><i class="fa-solid fa-location-dot"></i> Biougra Centre Ville</p>
+                        <p class="room-info"><i class="fa-solid fa-users"></i> <span data-key="cap-salle2">Capacité: 45 Sièges VIP</span></p>
+                        <div class="amenities-tags">
+                            <span><i class="fa-solid fa-wifi"></i> Fibre 100M</span>
+                            <span><i class="fa-solid fa-microphone"></i> Sono</span>
+                            <span><i class="fa-solid fa-mug-hot"></i> Pause Café</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="price-tag">120 DH <span>/ Heure</span> <small>(ou 5 DH/siège)</small></div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline" onclick="openModal('modal-salle2')"><i class="fa-solid fa-circle-info"></i> <span data-key="btn-details">Détails & Équipements</span></button>
+                            <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Réservation Salle INDH (Biougra)')" data-key="btn-slot">Réserver un créneau</button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Salle 3: Massa -->
-            <div class="card room-card">
+            <div class="card room-card" data-category="massa">
                 <div class="card-img-wrapper">
-                    <img src="espace innovation.webp" alt="Salle Jeunesse Massa" class="card-img">
+                    <img src="espace innovation.webp" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80'" alt="Salle Jeunesse Massa" class="card-img">
                     <span class="room-status status-available"><i class="fa-solid fa-circle-check"></i> <span data-key="status-avail">Disponible</span></span>
                     
                     <div class="card-menu-container">
                         <button class="menu-dots-btn" onclick="toggleCardMenu(event, 'menu-salle3')"><i class="fa-solid fa-ellipsis-vertical"></i></button>
                         <div id="menu-salle3" class="card-dropdown-menu">
-                            <a href="#" onclick="openModal('modal-salle3')"><i class="fa-solid fa-eye"></i> <span data-key="menu-details">Détails</span></a>
-                            <a href="#" onclick="selectFormTab('info', 'Réservation Espace Innovation (Massa)')"><i class="fa-solid fa-bookmark"></i> <span data-key="menu-book">Réserver</span></a>
+                            <a href="javascript:void(0)" onclick="openModal('modal-salle3')"><i class="fa-solid fa-eye"></i> <span data-key="menu-details">Détails</span></a>
+                            <a href="javascript:void(0)" onclick="selectFormTab('info', 'Réservation Espace Innovation (Massa)')"><i class="fa-solid fa-bookmark"></i> <span data-key="menu-book">Réserver</span></a>
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3>Espace Innovation - Massa</h3>
-                    <p class="room-info"><i class="fa-solid fa-location-dot"></i> Centre Massa</p>
-                    <p class="room-info"><i class="fa-solid fa-users"></i> <span data-key="cap-salle3">Capacité: 25 Sièges</span></p>
-                    <div class="price-tag">50 DH <span>/ Heure</span> <small>(ou 3 DH/siège)</small></div>
-                    <div class="card-actions">
-                        <button class="btn btn-sm btn-outline" onclick="openModal('modal-salle3')"><i class="fa-solid fa-circle-info"></i> <span data-key="btn-details">Détails & Équipements</span></button>
-                        <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Réservation Espace Innovation (Massa)')" data-key="btn-reserve">Réserver cette salle</button>
+                    <div>
+                        <h3>Espace Innovation - Massa</h3>
+                        <p class="room-info"><i class="fa-solid fa-location-dot"></i> Centre Massa</p>
+                        <p class="room-info"><i class="fa-solid fa-users"></i> <span data-key="cap-salle3">Capacité: 25 Sièges</span></p>
+                        <div class="amenities-tags">
+                            <span><i class="fa-solid fa-wifi"></i> Wi-Fi 4G</span>
+                            <span><i class="fa-solid fa-video"></i> Projecteur</span>
+                            <span><i class="fa-solid fa-wind"></i> Aéré</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="price-tag">50 DH <span>/ Heure</span> <small>(ou 3 DH/siège)</small></div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline" onclick="openModal('modal-salle3')"><i class="fa-solid fa-circle-info"></i> <span data-key="btn-details">Détails & Équipements</span></button>
+                            <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Réservation Espace Innovation (Massa)')" data-key="btn-reserve">Réserver cette salle</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -177,113 +237,203 @@
 
     <!-- Section Profils Enseignants -->
     <section id="profs" class="section bg-dark-slate">
-        <h2 class="section-title gold-text" data-key="title-profs">Corps Enseignant & Mentors Certifiés</h2>
-        <p class="section-subtitle light-sub" data-key="sub-profs">Trouvez un enseignant certifié ou déposez votre CV pour enseigner dans la province de Chtouka.</p>
+        <div class="section-header reveal">
+            <h2 class="section-title gold-text" data-key="title-profs">Corps Enseignant & Mentors Certifiés</h2>
+            <p class="section-subtitle light-sub" data-key="sub-profs">Trouvez un enseignant certifié ou déposez votre CV pour enseigner dans la province de Chtouka.</p>
+        </div>
 
-        <div class="cards-grid">
+        <!-- Filtre Enseignants -->
+        <div class="filter-bar reveal">
+            <button class="filter-chip dark-chip active" onclick="filterItems('profile-card', 'all', this)" data-key="filter-all-profs">Tous les profils</button>
+            <button class="filter-chip dark-chip" onclick="filterItems('profile-card', 'belfaa', this)">Belfaa</button>
+            <button class="filter-chip dark-chip" onclick="filterItems('profile-card', 'biougra', this)">Biougra</button>
+            <button class="filter-chip dark-chip" onclick="filterItems('profile-card', 'massa', this)">Massa</button>
+        </div>
+
+        <div class="cards-grid reveal">
             <!-- Prof 1 -->
-            <div class="card profile-card">
+            <div class="card profile-card" data-category="belfaa biougra">
                 <div class="card-img-wrapper">
-                    <img src="samira.jpeg" alt="Enseignante Maths Belfaa" class="card-img">
+                    <img src="samira.jpeg" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'" alt="Enseignante Maths Belfaa" class="card-img">
+                    <span class="verified-ribbon"><i class="fa-solid fa-circle-check"></i> Vérifié</span>
                 </div>
                 <div class="card-body">
-                    <h3>Mme. Samira  </h3>
-                    <span class="badge badge-gold" data-key="prof1-badge">Mathématiques & Physique (Bac)</span>
-                    <p class="location-tag"><i class="fa-solid fa-location-dot"></i> Zone: Belfaa & Biougra</p>
-                    <p class="room-info"><i class="fa-solid fa-clock"></i> Mar & Jeu (16h-19h), Sam (09h-13h)</p>
-                    <div class="price-tag gold-price">30 DH <span data-key="prof-rate">/ Heure par élève</span></div>
-                    <div class="cv-status"><i class="fa-solid fa-shield-halved"></i> <span data-key="prof1-cv">Master & DEUG Validés</span></div>
-                    <button class="btn btn-sm btn-gold" onclick="selectFormTab('eleve', 'Demande de cours avec Mme Samira CHELH (Belfaa)')" data-key="btn-contact-prof">Contacter cette Enseignante</button>
+                    <div>
+                        <h3>Mme. Samira C.</h3>
+                        <span class="badge badge-gold" data-key="prof1-badge">Mathématiques & Physique (Bac)</span>
+                        <p class="location-tag"><i class="fa-solid fa-location-dot"></i> Zone: Belfaa & Biougra</p>
+                        <p class="room-info"><i class="fa-solid fa-clock"></i> Mar & Jeu (16h-19h), Sam (09h-13h)</p>
+                    </div>
+                    <div>
+                        <div class="price-tag gold-price">30 DH <span data-key="prof-rate">/ Heure par élève</span></div>
+                        <div class="cv-status"><i class="fa-solid fa-shield-halved"></i> <span data-key="prof1-cv">Licence & DEUG Validés</span></div>
+                        <button class="btn btn-sm btn-gold mt-10" onclick="selectFormTab('eleve', 'Demande de cours avec Mme Samira CHELH (Belfaa)')" data-key="btn-contact-prof">Contacter cette Enseignante</button>
+                    </div>
                 </div>
             </div>
 
             <!-- Prof 2 -->
-            <div class="card profile-card">
+            <div class="card profile-card" data-category="biougra">
                 <div class="card-img-wrapper">
-                    <img src="youssef.jpg" alt="Professeur Français Biougra" class="card-img">
+                    <img src="youssef.jpg" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80'" alt="Professeur Français Biougra" class="card-img">
+                    <span class="verified-ribbon"><i class="fa-solid fa-circle-check"></i> Vérifié</span>
                 </div>
                 <div class="card-body">
-                    <h3>Mr. Youssef </h3>
-                    <span class="badge badge-gold" data-key="prof2-badge">Français & Communication</span>
-                    <p class="location-tag"><i class="fa-solid fa-location-dot"></i> Zone: Biougra Centre</p>
-                    <p class="room-info"><i class="fa-solid fa-clock"></i> Mer & Ven (15h-18h), Dim (10h-14h)</p>
-                    <div class="price-tag gold-price">35 DH <span data-key="prof-rate">/ Heure par élève</span></div>
-                    <div class="cv-status"><i class="fa-solid fa-shield-halved"></i> <span data-key="prof2-cv">Licence professionnelle Validée</span></div>
-                    <button class="btn btn-sm btn-gold" onclick="selectFormTab('eleve', 'Demande de cours avec Mr Youssef E. (Biougra)')" data-key="btn-contact-prof2">Contacter cet Enseignant</button>
+                    <div>
+                        <h3>Mr. Youssef E.</h3>
+                        <span class="badge badge-gold" data-key="prof2-badge">Français & Communication</span>
+                        <p class="location-tag"><i class="fa-solid fa-location-dot"></i> Zone: Biougra Centre</p>
+                        <p class="room-info"><i class="fa-solid fa-clock"></i> Mer & Ven (15h-18h), Dim (10h-14h)</p>
+                    </div>
+                    <div>
+                        <div class="price-tag gold-price">35 DH <span data-key="prof-rate">/ Heure par élève</span></div>
+                        <div class="cv-status"><i class="fa-solid fa-shield-halved"></i> <span data-key="prof2-cv">Licence professionnelle Validée</span></div>
+                        <button class="btn btn-sm btn-gold mt-10" onclick="selectFormTab('eleve', 'Demande de cours avec Mr Youssef E. (Biougra)')" data-key="btn-contact-prof2">Contacter cet Enseignant</button>
+                    </div>
                 </div>
             </div>
 
             <!-- Prof 3 -->
-            <div class="card profile-card">
+            <div class="card profile-card" data-category="massa belfaa">
                 <div class="card-img-wrapper">
-                    <img src="amina.jpg" alt="Enseignante Anglais Massa" class="card-img">
+                    <img src="amina.jpg" onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80'" alt="Enseignante Anglais Massa" class="card-img">
+                    <span class="verified-ribbon"><i class="fa-solid fa-circle-check"></i> Vérifié</span>
                 </div>
                 <div class="card-body">
-                    <h3>Mme. Amina </h3>
-                    <span class="badge badge-gold" data-key="prof3-badge">Anglais Business & SVT</span>
-                    <p class="location-tag"><i class="fa-solid fa-location-dot"></i> Zone: Massa & Belfaa</p>
-                    <p class="room-info"><i class="fa-solid fa-clock"></i> Lun (17h-19h), Sam (14h-18h)</p>
-                    <div class="price-tag gold-price">25 DH <span data-key="prof-rate">/ Heure par élève</span></div>
-                    <div class="cv-status"><i class="fa-solid fa-shield-halved"></i> <span data-key="prof3-cv">C1 English & Bac SVT Validés</span></div>
-                    <button class="btn btn-sm btn-gold" onclick="selectFormTab('eleve', 'Demande de cours avec Mme Amina B. (Massa)')" data-key="btn-contact-prof">Contacter cette Enseignante</button>
+                    <div>
+                        <h3>Mme. Amina B.</h3>
+                        <span class="badge badge-gold" data-key="prof3-badge">Anglais Business & SVT</span>
+                        <p class="location-tag"><i class="fa-solid fa-location-dot"></i> Zone: Massa & Belfaa</p>
+                        <p class="room-info"><i class="fa-solid fa-clock"></i> Lun (17h-19h), Sam (14h-18h)</p>
+                    </div>
+                    <div>
+                        <div class="price-tag gold-price">25 DH <span data-key="prof-rate">/ Heure par élève</span></div>
+                        <div class="cv-status"><i class="fa-solid fa-shield-halved"></i> <span data-key="prof3-cv">C1 English & Bac SVT Validés</span></div>
+                        <button class="btn btn-sm btn-gold mt-10" onclick="selectFormTab('eleve', 'Demande de cours avec Mme Amina B. (Massa)')" data-key="btn-contact-prof">Contacter cette Enseignante</button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section PACKS FORMATIONS PAYANTS -->
-    <section id="tarifs" class="section">
-        <h2 class="section-title" data-key="title-packs">Packs Formations Certifiantes Pro</h2>
-        <p class="section-subtitle" data-key="sub-packs">Développez des compétences clés adaptées aux besoins du marché local et international.</p>
+    <!-- NOUVELLE SECTION: SIMULATEUR DE TARIFS INTERACTIF -->
+    <section id="simulateur" class="section">
+        <div class="section-header reveal">
+            <span class="badge badge-gold" data-key="sim-badge">Outil Intelligent</span>
+            <h2 class="section-title" data-key="sim-title">Simulateur & Estimateur de Budget</h2>
+            <p class="section-subtitle" data-key="sim-sub">Calculez instantanément le coût de location d'une salle selon votre formule (Salle complète ou par siège).</p>
+        </div>
 
-        <div class="cards-grid">
+        <div class="simulator-box reveal">
+            <div class="sim-controls">
+                <div class="form-group">
+                    <label data-key="sim-room-label">1. Choisissez la salle :</label>
+                    <select id="sim-room" onchange="calculateEstimate()">
+                        <option value="70|4|30">Salle Ammouri M'barek - Belfaa (Max 30 sièges)</option>
+                        <option value="120|5|45">Salle INDH Executive - Biougra (Max 45 sièges)</option>
+                        <option value="50|3|25">Espace Innovation - Massa (Max 25 sièges)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-key="sim-mode-label">2. Mode de tarification :</label>
+                    <select id="sim-mode" onchange="toggleSeatInput(); calculateEstimate()">
+                        <option value="room" data-key="sim-mode-room">Privatisation Salle Complète (Forfait/Heure)</option>
+                        <option value="seat" data-key="sim-mode-seat">Tarif par Siège (Idéal petits groupes)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-key="sim-hours-label">Nombre d'heures :</span> <strong id="hours-display" class="gold-text">2h</strong></label>
+                        <input type="range" id="sim-hours" min="1" max="10" value="2" oninput="calculateEstimate()">
+                    </div>
+
+                    <div class="form-group" id="seat-input-group" style="opacity: 0.4; pointer-events: none;">
+                        <label><span data-key="sim-seats-label">Nombre de participants :</span> <strong id="seats-display" class="gold-text">10</strong></label>
+                        <input type="range" id="sim-seats" min="1" max="30" value="10" oninput="calculateEstimate()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="sim-result">
+                <span class="sim-result-label" data-key="sim-est-label">Estimation Totale</span>
+                <div class="sim-price" id="sim-total-price">140 DH</div>
+                <p class="sim-breakdown" id="sim-breakdown">70 DH/h × 2 heures (Salle privatisée)</p>
+                <button class="btn btn-gold" onclick="bookFromSimulator()">
+                    <i class="fa-solid fa-calendar-check"></i> <span data-key="sim-book-btn">Réserver avec cette estimation</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section PACKS FORMATIONS PAYANTS -->
+    <section id="tarifs" class="section bg-dark-slate">
+        <div class="section-header reveal">
+            <h2 class="section-title gold-text" data-key="title-packs">Packs Formations Certifiantes Pro</h2>
+            <p class="section-subtitle light-sub" data-key="sub-packs">Développez des compétences clés adaptées aux besoins du marché local et international.</p>
+        </div>
+
+        <div class="cards-grid reveal">
             <!-- Pack Marketing -->
-            <div class="card pack-card">
+            <div class="card pack-card dark-card">
                 <div class="card-img-wrapper">
-                    <img src="marketing.jpg" alt="Pack Marketing Digital" class="card-img">
+                    <img src="marketing.jpg" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80'" alt="Pack Marketing Digital" class="card-img">
                     <span class="pack-badge" data-key="badge-bestseller">Best Seller</span>
                 </div>
                 <div class="card-body">
-                    <h3 data-key="pack1-title">Pack Marketing Digital & E-Commerce</h3>
-                    <p class="pack-desc" data-key="pack1-desc">Social Media, Ads Meta/TikTok et digitalisation des coopératives agricoles.</p>
-                    <div class="price-tag">250 DH <span data-key="pack1-price">/ Pack complet (15h)</span></div>
-                    <div class="card-actions">
-                        <button class="btn btn-sm btn-outline" onclick="openModal('modal-pack1')"><i class="fa-solid fa-list-check"></i> <span data-key="btn-prog">Programme Détaillé</span></button>
-                        <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Inscription au Pack Marketing Digital & E-Commerce')" data-key="btn-register">S'inscrire au Pack</button>
+                    <div>
+                        <h3 data-key="pack1-title">Pack Marketing Digital & E-Commerce</h3>
+                        <p class="pack-desc" data-key="pack1-desc">Social Media, Ads Meta/TikTok et digitalisation des coopératives agricoles.</p>
+                    </div>
+                    <div>
+                        <div class="price-tag gold-price">250 DH <span data-key="pack1-price">/ Pack complet (15h)</span></div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline-gold" onclick="openModal('modal-pack1')"><i class="fa-solid fa-list-check"></i> <span data-key="btn-prog">Programme Détaillé</span></button>
+                            <button class="btn btn-sm btn-gold" onclick="selectFormTab('info', 'Inscription au Pack Marketing Digital & E-Commerce')" data-key="btn-register">S'inscrire au Pack</button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Pack Web -->
-            <div class="card pack-card">
+            <div class="card pack-card dark-card">
                 <div class="card-img-wrapper">
-                    <img src="development.webp" alt="Pack Web Dev" class="card-img">
+                    <img src="development.webp" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80'" alt="Pack Web Dev" class="card-img">
                     <span class="pack-badge" data-key="badge-recom">Recommandé</span>
                 </div>
                 <div class="card-body">
-                    <h3 data-key="pack2-title">Pack Développeur Web Front-End</h3>
-                    <p class="pack-desc" data-key="pack2-desc">Conception de sites web modernes (HTML5, CSS3, JavaScript) pour entreprises.</p>
-                    <div class="price-tag">350 DH <span data-key="pack2-price">/ Pack complet (20h)</span></div>
-                    <div class="card-actions">
-                        <button class="btn btn-sm btn-outline" onclick="openModal('modal-pack2')"><i class="fa-solid fa-list-check"></i> <span data-key="btn-prog">Programme Détaillé</span></button>
-                        <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Inscription au Pack Développement Web')" data-key="btn-register">S'inscrire au Pack</button>
+                    <div>
+                        <h3 data-key="pack2-title">Pack Développeur Web Front-End</h3>
+                        <p class="pack-desc" data-key="pack2-desc">Conception de sites web modernes (HTML5, CSS3, JavaScript) pour entreprises.</p>
+                    </div>
+                    <div>
+                        <div class="price-tag gold-price">350 DH <span data-key="pack2-price">/ Pack complet (20h)</span></div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline-gold" onclick="openModal('modal-pack2')"><i class="fa-solid fa-list-check"></i> <span data-key="btn-prog">Programme Détaillé</span></button>
+                            <button class="btn btn-sm btn-gold" onclick="selectFormTab('info', 'Inscription au Pack Développement Web')" data-key="btn-register">S'inscrire au Pack</button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Pack Logistique -->
-            <div class="card pack-card">
+            <div class="card pack-card dark-card">
                 <div class="card-img-wrapper">
-                    <img src="logistique.webp" alt="Pack Logistique" class="card-img">
+                    <img src="logistique.webp" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80'" alt="Pack Logistique" class="card-img">
                     <span class="pack-badge" data-key="badge-spec">Spécial Chtouka</span>
                 </div>
                 <div class="card-body">
-                    <h3 data-key="pack3-title">Pack Logistique & Business Analysis</h3>
-                    <p class="pack-desc" data-key="pack3-desc">Gestion des stocks, supply chain agricole et tableaux de bord Excel automatisés.</p>
-                    <div class="price-tag">200 DH <span data-key="pack3-price">/ Pack complet (12h)</span></div>
-                    <div class="card-actions">
-                        <button class="btn btn-sm btn-outline" onclick="openModal('modal-pack3')"><i class="fa-solid fa-list-check"></i> <span data-key="btn-prog">Programme Détaillé</span></button>
-                        <button class="btn btn-sm btn-primary" onclick="selectFormTab('info', 'Inscription au Pack Logistique')" data-key="btn-register">S'inscrire au Pack</button>
+                    <div>
+                        <h3 data-key="pack3-title">Pack Logistique & Business Analysis</h3>
+                        <p class="pack-desc" data-key="pack3-desc">Gestion des stocks, supply chain agricole et tableaux de bord Excel automatisés.</p>
+                    </div>
+                    <div>
+                        <div class="price-tag gold-price">200 DH <span data-key="pack3-price">/ Pack complet (12h)</span></div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline-gold" onclick="openModal('modal-pack3')"><i class="fa-solid fa-list-check"></i> <span data-key="btn-prog">Programme Détaillé</span></button>
+                            <button class="btn btn-sm btn-gold" onclick="selectFormTab('info', 'Inscription au Pack Logistique')" data-key="btn-register">S'inscrire au Pack</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -291,54 +441,62 @@
     </section>
 
     <!-- Section ESPACE GRATUIT -->
-    <section id="gratuit" class="section bg-dark-slate">
-        <h2 class="section-title gold-text" data-key="title-free"><i class="fa-solid fa-heart"></i> Espace Solidaire & Échange 100% Gratuit</h2>
-        <p class="section-subtitle light-sub" data-key="sub-free">Le savoir se partage sans barrière financière. Offrez votre temps ou demandez de l'aide.</p>
+    <section id="gratuit" class="section">
+        <div class="section-header reveal">
+            <h2 class="section-title" data-key="title-free"><i class="fa-solid fa-heart text-teal"></i> Espace Solidaire & Échange 100% Gratuit</h2>
+            <p class="section-subtitle" data-key="sub-free">Le savoir se partage sans barrière financière. Offrez votre temps ou demandez de l'aide.</p>
+        </div>
 
-        <div class="cards-grid">
-            <div class="card free-card">
+        <div class="cards-grid reveal">
+            <div class="card free-card-light">
                 <div class="card-img-wrapper">
-                    <img src="mentor.jpg" alt="Mentorat Gratuit" class="card-img">
+                    <img src="mentor.jpg" onerror="this.src='https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=800&q=80'" alt="Mentorat Gratuit" class="card-img">
                 </div>
                 <div class="card-body">
-                    <span class="badge badge-free" data-key="badge-free">Gratuit 100%</span>
-                    <h3 data-key="free1-title">Mentorat & Orientation Étudiante</h3>
-                    <p data-key="free1-desc">Posez vos questions sur les filières universitaires (Licence , Masters) et conseils d'orientation.</p>
-                    <button class="btn btn-sm btn-gold" onclick="selectFormTab('info-free', 'Demande d\'information ou question gratuite')"><i class="fa-solid fa-comments"></i> <span data-key="btn-free1">Poser une question gratuite</span></button>
+                    <div>
+                        <span class="badge badge-free" data-key="badge-free">Gratuit 100%</span>
+                        <h3 data-key="free1-title">Mentorat & Orientation Étudiante</h3>
+                        <p class="room-info" data-key="free1-desc">Posez vos questions sur les filières universitaires (Licence, Masters) et conseils d'orientation.</p>
+                    </div>
+                    <button class="btn btn-sm btn-primary mt-15" onclick="selectFormTab('info-free', 'Demande d\'information ou question gratuite')"><i class="fa-solid fa-comments"></i> <span data-key="btn-free1">Poser une question gratuite</span></button>
                 </div>
             </div>
 
-            <div class="card free-card">
+            <div class="card free-card-light">
                 <div class="card-img-wrapper">
-                    <img src="offrire12.jpg" alt="Bénévolat" class="card-img">
+                    <img src="offrire12.jpg" onerror="this.src='https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80'" alt="Bénévolat" class="card-img">
                 </div>
                 <div class="card-body">
-                    <span class="badge badge-free" data-key="badge-time">Banque de Temps</span>
-                    <h3 data-key="free2-title">Offrir 1h de  Talent</h3>
-                    <p data-key="free2-desc">Partagez une compétence (langues, programmation, bureautique) bénévolement avec la communauté.</p>
-                    <button class="btn btn-sm btn-primary" onclick="selectFormTab('benevolat', 'Proposition de bénévolat ou partage de talent')"><i class="fa-solid fa-hand-holding-heart"></i> <span data-key="btn-free2">Proposer mon aide gratuite</span></button>
+                    <div>
+                        <span class="badge badge-free" data-key="badge-time">Banque de Temps</span>
+                        <h3 data-key="free2-title">Offrir 1h de Talent</h3>
+                        <p class="room-info" data-key="free2-desc">Partagez une compétence (langues, programmation, bureautique) bénévolement avec la communauté.</p>
+                    </div>
+                    <button class="btn btn-sm btn-gold mt-15" onclick="selectFormTab('benevolat', 'Proposition de bénévolat ou partage de talent')"><i class="fa-solid fa-hand-holding-heart"></i> <span data-key="btn-free2">Proposer mon aide gratuite</span></button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION: PARTENAIRES & COOPÉRATIVES -->
-    <section id="partners" class="section">
-        <h2 class="section-title" data-key="title-partners">🤝 Partenaires & Coopératives  Locales</h2>
-        <p class="section-subtitle" data-key="sub-partners">Nous collaborons main dans la main avec les acteurs locaux et les associations de la province de Chtouka Aït Baha.</p>
+    <section id="partners" class="section bg-dark-slate">
+        <div class="section-header reveal">
+            <h2 class="section-title gold-text" data-key="title-partners">Partenaires & Coopératives Locales</h2>
+            <p class="section-subtitle light-sub" data-key="sub-partners">Nous collaborons main dans la main avec les acteurs locaux et les associations de la province de Chtouka Aït Baha.</p>
+        </div>
         
-        <div class="partners-grid">
-            <div class="partner-card">
+        <div class="partners-grid reveal">
+            <div class="partner-card dark-card">
                 <i class="fa-solid fa-building-ngo partner-icon"></i>
                 <h3 data-key="part1-title">Associations de Développement</h3>
                 <p data-key="part1-desc">Partenariat pour former les jeunes aux compétences numériques et à l'insertion professionnelle.</p>
             </div>
-            <div class="partner-card">
+            <div class="partner-card dark-card">
                 <i class="fa-solid fa-leaf partner-icon"></i>
                 <h3 data-key="part2-title">Coopératives Terroirs</h3>
                 <p data-key="part2-desc">Accompagnement dans la digitalisation et le marketing E-commerce pour les produits régionaux.</p>
             </div>
-            <div class="partner-card">
+            <div class="partner-card dark-card">
                 <i class="fa-solid fa-seedling partner-icon"></i>
                 <h3 data-key="part3-title">Acteurs Logistiques</h3>
                 <p data-key="part3-desc">Facilitation des formations en gestion des stocks et chaînes d'approvisionnement agricoles.</p>
@@ -347,13 +505,14 @@
     </section>
 
     <!-- SECTION: TESTIMONIALS ET AJOUT D'AVIS -->
-    <section id="avis-section" class="section bg-dark-slate">
-        <h2 class="section-title gold-text" data-key="title-testi">💬 Témoignages & Avis</h2>
-        <p class="section-subtitle light-sub" data-key="sub-testi">Découvrez les retours d'expérience de nos enseignants, étudiants et formateurs.</p>
+    <section id="avis-section" class="section">
+        <div class="section-header reveal">
+            <h2 class="section-title" data-key="title-testi">Témoignages & Avis</h2>
+            <p class="section-subtitle" data-key="sub-testi">Découvrez les retours d'expérience de nos enseignants, étudiants et formateurs.</p>
+        </div>
 
-        <!-- Liste des Avis (Dynamic Grid) -->
-        <div class="cards-grid" id="reviews-grid">
-            <div class="testimonial-card">
+        <div class="cards-grid reveal" id="reviews-grid">
+            <div class="testimonial-card light-testi">
                 <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                 <p class="review-text" data-key="testi1-text">"J'ai animé un atelier de formation dans la salle de Belfaa. L'équipement technologique et la climatisation ont assuré une réussite totale."</p>
                 <div class="reviewer-info">
@@ -361,7 +520,7 @@
                     <small data-key="testi1-sub">Consultant & Formateur</small>
                 </div>
             </div>
-            <div class="testimonial-card">
+            <div class="testimonial-card light-testi">
                 <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                 <p class="review-text" data-key="testi2-text">"Grâce aux cours de soutien en Mathématiques avec Mme Samira, j'ai pu assimiler le programme et décrocher mon Bac avec mention."</p>
                 <div class="reviewer-info">
@@ -369,7 +528,7 @@
                     <small data-key="testi2-sub">Étudiante à Biougra</small>
                 </div>
             </div>
-            <div class="testimonial-card">
+            <div class="testimonial-card light-testi">
                 <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                 <p class="review-text" data-key="testi3-text">"L'espace solidaire m'a permis d'offrir une heure par semaine pour encadrer des élèves en Anglais. Le concept est fantastique !"</p>
                 <div class="reviewer-info">
@@ -380,7 +539,7 @@
         </div>
 
         <!-- Formulaire Ajouter un Avis -->
-        <div class="form-container" style="margin-top: 50px;">
+        <div class="form-container reveal" style="margin-top: 50px;">
             <h3 class="form-heading"><i class="fa-solid fa-pen-to-square"></i> <span data-key="add-avis-title">Donnez Votre Avis</span></h3>
             <form id="add-review-form" onsubmit="addNewReview(event)">
                 <div class="form-row">
@@ -404,7 +563,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label data-key="label-comment">Votre Avis / Ra2y *</label>
+                    <label data-key="label-comment">Votre Avis *</label>
                     <textarea id="reviewer-text" rows="3" placeholder="Partagez votre expérience avec nous..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-gold btn-submit"><i class="fa-solid fa-star"></i> <span data-key="btn-add-avis">Publier mon avis</span></button>
@@ -412,42 +571,61 @@
         </div>
     </section>
 
-    <!-- SECTION: FAQ -->
-    <section id="faq" class="section">
-        <h2 class="section-title" data-key="title-faq"> Foire Aux Questions (FAQ)</h2>
-        <p class="section-subtitle" data-key="sub-faq">Des réponses claires et directes à toutes vos interrogations.</p>
+    <!-- SECTION: FAQ (Accordéon Interactif) -->
+    <section id="faq" class="section bg-dark-slate">
+        <div class="section-header reveal">
+            <h2 class="section-title gold-text" data-key="title-faq">Foire Aux Questions (FAQ)</h2>
+            <p class="section-subtitle light-sub" data-key="sub-faq">Des réponses claires et directes à toutes vos interrogations.</p>
+        </div>
 
-        <div class="faq-container">
-            <div class="faq-item">
-                <h3 data-key="faq1-q"><i class="fa-solid fa-circle-question icon-gold"></i> Comment puis-je réserver une salle à Belfaa ou Biougra ?</h3>
-                <p data-key="faq1-a">Sélectionnez la salle souhaitée dans la rubrique "Salles VIP", cliquez sur "Réserver" ou accédez directement au formulaire en bas de page pour préciser la date et l'horaire.</p>
+        <div class="faq-container reveal">
+            <div class="faq-item active" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 data-key="faq1-q"><i class="fa-solid fa-circle-question icon-gold"></i> Comment puis-je réserver une salle à Belfaa ou Biougra ?</h3>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-key="faq1-a">Sélectionnez la salle souhaitée dans la rubrique "Salles VIP", cliquez sur "Réserver" ou utilisez notre simulateur pour préciser la date et l'horaire.</p>
+                </div>
             </div>
-            <div class="faq-item">
-                <h3 data-key="faq2-q"><i class="fa-solid fa-circle-question icon-gold"></i> Les cours se déroulent-ils en présentiel ou en ligne ?</h3>
-                <p data-key="faq2-a">Nous proposons les deux formats : des cours en présentiel dans nos salles équipées à Chtouka Aït Baha, ainsi que des sessions en direct à distance.</p>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 data-key="faq2-q"><i class="fa-solid fa-circle-question icon-gold"></i> Les cours se déroulent-ils en présentiel ou en ligne ?</h3>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-key="faq2-a">Nous proposons les deux formats : des cours en présentiel dans nos salles équipées à Chtouka Aït Baha, ainsi que des sessions en direct à distance.</p>
+                </div>
             </div>
-            <div class="faq-item">
-                <h3 data-key="faq3-q"><i class="fa-solid fa-circle-question icon-gold"></i> L'Espace Solidaire est-il réellement 100% gratuit ?</h3>
-                <p data-key="faq3-a">Oui ! L'Espace Solidaire est dédié au mentorat, à l'orientation et à l'échange de compétences de manière totalement bénévole et sans aucun frais.</p>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 data-key="faq3-q"><i class="fa-solid fa-circle-question icon-gold"></i> L'Espace Solidaire est-il réellement 100% gratuit ?</h3>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-key="faq3-a">Oui ! L'Espace Solidaire est dédié au mentorat, à l'orientation et à l'échange de compétences de manière totalement bénévole et sans aucun frais.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Section FORMULAIRES DE CONTACT ET CANDIDATURE -->
-    <section id="contact-section" class="section bg-dark-slate">
-        <h2 class="section-title gold-text" data-key="title-contact">Espace Contact & Inscription Directe</h2>
-        <p class="section-subtitle light-sub" data-key="sub-contact">Choisissez votre profil pour afficher le formulaire personnalisé.</p>
-
-        <!-- Tabs Nav -->
-        <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('prof')" data-key="tab-prof"><i class="fa-solid fa-user-tie"></i> Enseignant (Déposer CV)</button>
-            <button class="tab-btn" onclick="switchTab('eleve')" data-key="tab-eleve"><i class="fa-solid fa-user-graduate"></i> Élève / Parent</button>
-            <button class="tab-btn" onclick="switchTab('benevolat')" data-key="tab-ben"><i class="fa-solid fa-handshake-angle"></i> Bénévolat / Mharat</button>
-            <button class="tab-btn" onclick="switchTab('info-free')" data-key="tab-free"><i class="fa-solid fa-circle-question"></i> Question Gratuit</button>
-            <button class="tab-btn" onclick="switchTab('info')" data-key="tab-res"><i class="fa-solid fa-building"></i> Réservation Salle / Pack</button>
+    <section id="contact-section" class="section">
+        <div class="section-header reveal">
+            <h2 class="section-title" data-key="title-contact">Espace Contact & Inscription Directe</h2>
+            <p class="section-subtitle" data-key="sub-contact">Choisissez votre profil pour afficher le formulaire personnalisé.</p>
         </div>
 
-        <div class="form-container">
+        <!-- Tabs Nav -->
+        <div class="tab-nav reveal">
+            <button class="tab-btn active" onclick="switchTab('prof', this)" data-key="tab-prof"><i class="fa-solid fa-user-tie"></i> Enseignant (Déposer CV)</button>
+            <button class="tab-btn" onclick="switchTab('eleve', this)" data-key="tab-eleve"><i class="fa-solid fa-user-graduate"></i> Élève / Parent</button>
+            <button class="tab-btn" onclick="switchTab('benevolat', this)" data-key="tab-ben"><i class="fa-solid fa-handshake-angle"></i> Bénévolat / Talent</button>
+            <button class="tab-btn" onclick="switchTab('info-free', this)" data-key="tab-free"><i class="fa-solid fa-circle-question"></i> Question Gratuit</button>
+            <button class="tab-btn" onclick="switchTab('info', this)" data-key="tab-res"><i class="fa-solid fa-building"></i> Réservation Salle / Pack</button>
+        </div>
+
+        <div class="form-container reveal">
             <!-- Form 1: Enseignant -->
             <form id="tab-prof" class="tab-content active" onsubmit="handleFormSubmit(event, 'Candidature Enseignant')">
                 <h3 class="form-heading"><i class="fa-solid fa-file-pdf"></i> Dépôt de CV & Candidature Enseignant</h3>
@@ -490,7 +668,7 @@
 
             <!-- Form 2: Élève -->
             <form id="tab-eleve" class="tab-content" onsubmit="handleFormSubmit(event, 'Demande de Cours Élève')">
-                <h3 class="form-heading"><div class="fa-solid fa-graduation-cap"></div> Inscription Cours de Soutien / Mentoring</h3>
+                <h3 class="form-heading"><i class="fa-solid fa-graduation-cap"></i> Inscription Cours de Soutien / Mentoring</h3>
                 <div class="form-row">
                     <div class="form-group">
                         <label>Nom et Prénom *</label>
@@ -521,7 +699,7 @@
 
             <!-- Form 3: Bénévolat -->
             <form id="tab-benevolat" class="tab-content" onsubmit="handleFormSubmit(event, 'Proposition Bénévolat')">
-                <h3 class="form-heading"><i class="fa-solid fa-hand-holding-heart"></i> Offrir du Temps & Mharat (Gratuit)</h3>
+                <h3 class="form-heading"><i class="fa-solid fa-hand-holding-heart"></i> Offrir du Temps & Talents (Gratuit)</h3>
                 <div class="form-row">
                     <div class="form-group">
                         <label>Nom et Prénom *</label>
@@ -578,7 +756,7 @@
                 </div>
                 <div class="form-group">
                     <label>Précisions (Dates, Nombre de participants, besoins) *</label>
-                    <textarea rows="3" placeholder="Précisez les détails..." required></textarea>
+                    <textarea rows="3" id="info-details" placeholder="Précisez les détails..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-gold btn-submit"><i class="fa-solid fa-circle-check"></i> Valider ma réservation</button>
             </form>
@@ -608,7 +786,7 @@
             <div class="modal-body">
                 <p><strong><i class="fa-solid fa-location-dot"></i> Emplacement Exact:</strong> Avenue Principale, Centre Biougra.</p>
                 <p><strong><i class="fa-solid fa-users"></i> Capacité:</strong> 45 Sièges VIP avec tablettes amovibles.</p>
-                <p><strong><i class="fa-solid fa-microscope"></i> Équipements:</strong> Sonorisation avec micros sans fil, Grand Écran LED 85", Fibre Optique dedicated 100 Mbps, Espace pause café.</p>
+                <p><strong><i class="fa-solid fa-microscope"></i> Équipements:</strong> Sonorisation avec micros sans fil, Grand Écran LED 85", Fibre Optique dédiée 100 Mbps, Espace pause café.</p>
                 <div class="price-box">Tarif Executive: 120 DH / Heure (ou 5 DH / siège)</div>
             </div>
             <button class="btn btn-gold btn-sm" onclick="closeModal('modal-salle2'); selectFormTab('info', 'Réservation Salle INDH Biougra');">Réserver cette salle maintenant</button>
@@ -622,7 +800,7 @@
             <div class="modal-body">
                 <p><strong><i class="fa-solid fa-location-dot"></i> Emplacement Exact:</strong> Centre Massa, Chtouka Aït Baha.</p>
                 <p><strong><i class="fa-solid fa-users"></i> Capacité:</strong> 25 Sièges flexibles.</p>
-                <p><strong><i class="fa-solid fa-wifi"></i> Équipements:</strong> Video-Projecteur, Wi-Fi 4G, Espace Aéré et Calme.</p>
+                <p><strong><i class="fa-solid fa-wifi"></i> Équipements:</strong> Vidéo-Projecteur, Wi-Fi 4G, Espace Aéré et Calme.</p>
                 <div class="price-box">Tarif Eco: 50 DH / Heure (ou 3 DH / siège)</div>
             </div>
             <button class="btn btn-gold btn-sm" onclick="closeModal('modal-salle3'); selectFormTab('info', 'Réservation Espace Innovation Massa');">Réserver cette salle maintenant</button>
@@ -633,7 +811,7 @@
     <div id="modal-pack1" class="modal">
         <div class="modal-content">
             <span class="modal-close" onclick="closeModal('modal-pack1')">&times;</span>
-            <h2 class="modal-title"><i class="fa-solid fa-chart-line"></i> Program Pack Marketing Digital & E-Commerce</h2>
+            <h2 class="modal-title"><i class="fa-solid fa-chart-line"></i> Programme Pack Marketing Digital & E-Commerce</h2>
             <div class="modal-body">
                 <p><strong>Durée:</strong> 15 Heures d'ateliers pratiques en présentiel ou en ligne.</p>
                 <ul class="modal-list">
@@ -650,7 +828,7 @@
     <div id="modal-pack2" class="modal">
         <div class="modal-content">
             <span class="modal-close" onclick="closeModal('modal-pack2')">&times;</span>
-            <h2 class="modal-title"><i class="fa-solid fa-code"></i> Program Pack Développeur Web Front-End</h2>
+            <h2 class="modal-title"><i class="fa-solid fa-code"></i> Programme Pack Développeur Web Front-End</h2>
             <div class="modal-body">
                 <p><strong>Durée:</strong> 20 Heures intensives de codage (HTML5, CSS3, JavaScript).</p>
                 <ul class="modal-list">
@@ -667,7 +845,7 @@
     <div id="modal-pack3" class="modal">
         <div class="modal-content">
             <span class="modal-close" onclick="closeModal('modal-pack3')">&times;</span>
-            <h2 class="modal-title"><i class="fa-solid fa-truck-ramp-box"></i> Program Pack Logistique & Supply Chain</h2>
+            <h2 class="modal-title"><i class="fa-solid fa-truck-ramp-box"></i> Programme Pack Logistique & Supply Chain</h2>
             <div class="modal-body">
                 <p><strong>Durée:</strong> 12 Heures d'analyse et gestion de flux.</p>
                 <ul class="modal-list">
@@ -680,10 +858,41 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 EduMatching Chtouka Aït Baha - Excellence Éducative, Formations & Espaces VIP.</p>
+    <!-- Footer Pro -->
+    <footer class="pro-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo-container mb-15">
+                    <div class="logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="logo-text">
+                        <h2>Edu<span>Matching</span></h2>
+                        <small>Chtouka Aït Baha</small>
+                    </div>
+                </div>
+                <p>Votre hub numérique de référence pour l'éducation, la formation certifiante et la location d'espaces professionnels équipés.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Zones Desservies</h4>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot gold-text"></i> Belfaa Centre</li>
+                    <li><i class="fa-solid fa-location-dot gold-text"></i> Biougra Centre Ville</li>
+                    <li><i class="fa-solid fa-location-dot gold-text"></i> Massa & Sidi Bibi</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Rapide</h4>
+                <ul>
+                    <li><i class="fa-brands fa-whatsapp gold-text"></i> +212 6 00 00 00 00</li>
+                    <li><i class="fa-solid fa-envelope gold-text"></i> contact@edumatching-chtouka.ma</li>
+                    <li><i class="fa-solid fa-clock gold-text"></i> Lun - Dim : 08h00 - 21h00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduMatching Chtouka Aït Baha - Excellence Éducative, Formations & Espaces VIP.</p>
+        </div>
     </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
