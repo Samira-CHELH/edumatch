@@ -235,7 +235,7 @@ html[dir="rtl"] .toast-container {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(19, 42, 75, 0.82), rgba(7, 15, 27, 0.732));
+    background: radial-gradient(circle at center, rgba(19, 42, 75, 0.326), rgba(7, 15, 27, 0.715));
 }
 
 .hero-content {
